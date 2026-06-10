@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ContentAI – AI-Powered Content Manager</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🤖</span>
+      <span class="logo-text">ContentAI</span>
+    </div>
+    <nav>
+      <a href="#" class="nav-item active" data-section="dashboard">🏠 Dashboard</a>
+      <a href="#" class="nav-item" data-section="generate">✨ Generate Content</a>
+      <a href="#" class="nav-item" data-section="saved">💾 Saved Content</a>
+      <a href="#" class="nav-item" data-section="templates">📋 Templates</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>Internship Project</p>
+      <p class="small">HTML • CSS • JS • AI</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <p class="page-sub" id="page-sub">AI-powered content at your fingertips</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="showSection('generate')">✨ Generate Content</button>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="dashboard" class="section active">
+      <div class="cards-grid">
+        <div class="card card-purple">
+          <div class="card-icon">📝</div>
+          <div class="card-label">Total Generated</div>
+          <div class="card-value" id="d-total">0</div>
+          <div class="card-sub">All time</div>
+        </div>
+        <div class="card card-blue">
+          <div class="card-icon">💾</div>
+          <div class="card-label">Saved Content</div>
+          <div class="card-value" id="d-saved">0</div>
+          <div class="card-sub">In library</div>
+        </div>
+        <div class="card card-green">
+          <div class="card-icon">📋</div>
+          <div class="card-label">Templates Used</div>
+          <div class="card-value" id="d-templates">5</div>
+          <div class="card-sub">Available</div>
+        </div>
+        <div class="card card-orange">
+          <div class="card-icon">🔥</div>
+          <div class="card-label">Most Used</div>
+          <div class="card-value" id="d-popular" style="font-size:16px;">Blog Post</div>
+          <div class="card-sub">Content type</div>
+        </div>
+      </div>
+
+      <!-- Quick Generate -->
+      <div class="two-col">
+        <div class="box">
+          <h3>⚡ Quick Generate</h3>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Select a content type to get started instantly</p>
+          <div class="quick-btns">
+            <button class="quick-btn" onclick="quickGenerate('blog')">📝 Blog Post</button>
+            <button class="quick-btn" onclick="quickGenerate('social')">📱 Social Media</button>
+            <button class="quick-btn" onclick="quickGenerate('email')">📧 Email</button>
+            <button class="quick-btn" onclick="quickGenerate('ad')">📢 Ad Copy</button>
+            <button class="quick-btn" onclick="quickGenerate('product')">🛍️ Product Desc</button>
+            <button class="quick-btn" onclick="quickGenerate('seo')">🔍 SEO Meta</button>
+          </div>
+        </div>
+        <div class="box">
+          <h3>📊 Content Breakdown</h3>
+          <div id="content-breakdown" class="breakdown-list"></div>
+        </div>
+      </div>
+
+      <!-- Recent Content -->
+      <div class="box mt">
+        <div class="table-header">
+          <h3>🕐 Recently Generated</h3>
+          <button class="btn-outline" onclick="showSection('saved')">View All</button>
+        </div>
+        <div id="recent-content" class="content-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== GENERATE ===== -->
+    <section id="generate" class="section">
+      <div class="generate-layout">
+
+        <!-- Left: Form -->
+        <div class="generate-form">
+          <div class="box">
+            <h2>✨ Generate AI Content</h2>
+            <p class="form-sub">Powered by Claude AI</p>
+
+            <div class="input-group">
+              <label>Content Type *</label>
+              <select id="g-type" onchange="updatePromptHint()">
+                <option value="blog">📝 Blog Post</option>
+                <option value="social">📱 Social Media Post</option>
+                <option value="email">📧 Email</option>
+                <option value="ad">📢 Ad Copy</option>
+                <option value="product">🛍️ Product Description</option>
+                <option value="seo">🔍 SEO Meta Description</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Topic / Prompt *</label>
+              <textarea id="g-topic" rows="3" placeholder="e.g. Write a blog post about benefits of morning exercise..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label>Tone</label>
+                <select id="g-tone">
+                  <option value="Professional">💼 Professional</option>
+                  <option value="Casual">😊 Casual</option>
+                  <option value="Friendly">🤝 Friendly</option>
+                  <option value="Persuasive">🎯 Persuasive</option>
+                  <option value="Informative">📚 Informative</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Length</label>
+                <select id="g-length">
+                  <option value="short">Short (100-200 words)</option>
+                  <option value="medium" selected>Medium (200-400 words)</option>
+                  <option value="long">Long (400+ words)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Keywords (optional)</label>
+              <input type="text" id="g-keywords" placeholder="e.g. fitness, health, morning routine..."/>
+            </div>
+
+            <div id="prompt-hint" class="prompt-hint"></div>
+
+            <button class="btn-generate" id="gen-btn" onclick="generateContent()">
+              <span id="gen-btn-text">✨ Generate with AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Output -->
+        <div class="generate-output">
+          <div class="box output-box">
+            <div class="output-header">
+              <h3>📄 Generated Content</h3>
+              <div class="output-actions" id="output-actions" style="display:none;">
+                <button class="btn-small" onclick="copyContent()">📋 Copy</button>
+                <button class="btn-small btn-save" onclick="saveContent()">💾 Save</button>
+                <button class="btn-small btn-regen" onclick="generateContent()">🔄 Regenerate</button>
+              </div>
+            </div>
+            <div id="output-area" class="output-area">
+              <div class="output-placeholder">
+                <div class="placeholder-icon">🤖</div>
+                <p>Your AI-generated content will appear here</p>
+                <p class="small-text">Fill in the form and click Generate</p>
+              </div>
+            </div>
+            <div id="word-count" class="word-count" style="display:none;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SAVED ===== -->
+    <section id="saved" class="section">
+      <div class="box">
+        <div class="table-header">
+          <h3>💾 Saved Content Library</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="search-saved" placeholder="🔍 Search..." oninput="filterSaved()"
+              style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:6px;font-size:13px;outline:none;"/>
+            <button class="btn-danger" onclick="clearAllSaved()">🗑️ Clear All</button>
+          </div>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== TEMPLATES ===== -->
+    <section id="templates" class="section">
+      <div class="box">
+        <h3 style="margin-bottom:4px;">📋 Content Templates</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">Click any template to use it instantly</p>
+        <div class="templates-grid" id="templates-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
